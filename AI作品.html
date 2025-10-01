@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>大好河山，寸土不让；清澈的爱，只为中国——中国电影基金会遴选的25部优秀国防军事影片</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C51605', // 国防红
+                        secondary: '#0F387A', // 军队蓝
+                        accent: '#FFD700', // 荣誉金
+                        dark: '#1C2541',
+                        light: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.3);
+            }
+            .modal-enter {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            .modal-enter-active {
+                opacity: 1;
+                transform: scale(1);
+                transition: opacity 300ms, transform 300ms;
+            }
+            .section-divider {
+                height: 3px;
+                background: linear-gradient(90deg, transparent, theme('colors.primary'), transparent);
+            }
+            .hero-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            }
+            .scroll-indicator {
+                animation: bounce 2s infinite;
+            }
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+                40% {transform: translateY(-20px);}
+                60% {transform: translateY(-10px);}
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-dark overflow-x-hidden">
+    <!-- 顶部导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 bg-primary bg-opacity-95 text-white z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fa fa-shield mr-2"></i>
+                <span class="font-bold text-lg">国防军事影片专题</span>
+            </div>
+            <button id="menuToggle" class="md:hidden text-white focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+            <div id="mainMenu" class="hidden md:flex items-center space-x-6">
+                <a href="#category1" class="hover:text-accent transition">抗战胜利主题</a>
+                <a href="#category2" class="hover:text-accent transition">强军之路</a>
+                <a href="#category3" class="hover:text-accent transition">伟大精神</a>
+                <a href="#category4" class="hover:text-accent transition">浴血奋战</a>
+                <a href="#category5" class="hover:text-accent transition">钢铁意志</a>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-primary bg-opacity-95 border-t border-white border-opacity-20">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#category1" class="py-2 hover:text-accent transition">中国人民抗日战争暨世界反法西斯战争胜利80周年</a>
+                <a href="#category2" class="py-2 hover:text-accent transition">强军之路·砥砺前行</a>
+                <a href="#category3" class="py-2 hover:text-accent transition">伟大精神·峥嵘岁月</a>
+                <a href="#category4" class="py-2 hover:text-accent transition">浴血奋战·百折不挠</a>
+                <a href="#category5" class="py-2 hover:text-accent transition">钢铁意志·家国情怀</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头部横幅 -->
+    <header class="relative bg-primary text-white pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden hero-pattern">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://picsum.photos/id/1059/1920/1080" alt="抗日战争胜利80周年主题画面" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <div class="inline-block mb-6">
+                <i class="fa fa-shield text-accent text-4xl animate-pulse"></i>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 text-shadow leading-tight">大好河山，寸土不让；清澈的爱，只为中国</h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto text-shadow mb-6">中国电影基金会遴选的25部优秀国防军事影片</p>
+            <div class="inline-block bg-accent text-dark px-5 py-3 rounded-full font-bold text-sm md:text-base mb-8">
+                传承红色基因·弘扬爱国精神
+            </div>
+            <div class="scroll-indicator">
+                <i class="fa fa-angle-down text-2xl"></i>
+                <p class="text-sm mt-2">向下滑动浏览</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- 分类1：中国人民抗日战争暨世界反法西斯战争胜利80周年 -->
+        <section id="category1" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-dark mb-2">中国人民抗日战争暨世界反法西斯战争胜利80周年</h2>
+                <div class="section-divider w-40 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">展现中华民族抵御外侮的壮阔历史，传承伟大的抗战精神</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 影片1：地道战 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                    <a href="https://imgse.com/i/pVTKlIs"><img src="https://s21.ax1x.com/2025/10/01/pVTKlIs.md.jpg" alt="pVTKlIs.md.jpg" border="0"></a>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">全民抗战</span>
+                            <h3 class="text-xl font-bold text-dark">地道战</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">冀中人民利用地道战打击日本侵略者，展现了人民战争的无穷威力。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="地道战" 
+                                data-details="《地道战》是1965年由八一电影制片厂摄制的经典战争电影，讲述了抗日战争时期，冀中抗日根据地军民为了抗击日本侵略者，创造性地挖掘地道，构建了纵横交错、户户相通、村村相连的地下战斗网络。他们利用地道的隐蔽性和灵活性，开展游击战争，神出鬼没地打击敌人，最终取得胜利的故事。影片生动展现了中国人民的智慧和勇气。"
+                                data-content="地道战中军民联防、全民抗战的精神，对当代青年有重要启示：国家安全是每个人的责任。在和平年代，我们可以通过学习国防知识、参与国防教育活动、关注国家安全形势等方式传承这种精神。青年学生应认识到，每个人都是国家安全的守护者，只有全民共同努力，才能筑起坚不可摧的国家安全防线。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片2：地雷战 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                       <a href="https://imgse.com/i/pVTK0o9"><img src="https://s21.ax1x.com/2025/10/01/pVTK0o9.md.jpg" alt="pVTK0o9.md.jpg" border="0"></a>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">军民智慧</span>
+                            <h3 class="text-xl font-bold text-dark">地雷战</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">胶东抗日军民利用地雷打击日寇，展现了人民群众的战斗智慧。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="地雷战" 
+                                data-details="《地雷战》是1962年由八一电影制片厂摄制的经典战争电影，取材于山东海阳地区抗日军民的真实事迹。影片讲述了抗日战争时期，胶东抗日根据地的军民在武器装备匮乏的情况下，因地制宜，发明和制造了各种类型的地雷，如石雷、铁雷、绊雷、连环雷、子母雷等，运用灵活多变的战术打击日本侵略者的故事。"
+                                data-content="地雷战中军民创新制造武器、灵活打击敌人的智慧，启示当代青年：面对困难要勇于创新、善于思考。在新时代，青年可以将这种创新精神运用到学习和工作中，特别是在科技领域，为国家的国防现代化贡献智慧。同时，要传承军民团结的优良传统，增强国防意识，积极参与国防建设。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片3：平原游击战 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <a href="https://imgse.com/i/pVTKrJ1"><img src="https://s21.ax1x.com/2025/10/01/pVTKrJ1.md.jpg" alt="pVTKrJ1.md.jpg" border="0"></a>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">战术智慧</span>
+                            <h3 class="text-xl font-bold text-dark">平原游击战</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">八路军在平原地区开展游击战争，体现了灵活机动的战术思想。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="平原游击战" 
+                                data-details="《平原游击战》讲述了抗日战争时期，八路军某部在冀中平原开展游击战争的故事。在没有山地依托的平原地区，我军将士利用青纱帐、地道等有利条件，采取灵活机动的战术，避开敌人锋芒，集中优势兵力打击敌人薄弱环节，不断袭扰和打击日本侵略者，有效牵制了敌人的兵力，为抗日战争的胜利做出了重要贡献。"
+                                data-content="平原游击战中'敌进我退，敌退我进'的灵活战术，体现了因地制宜、灵活应变的智慧。这种智慧对当代青年参与国防建设有重要启示：面对复杂多变的国际形势，青年需要培养战略思维和应变能力。在学习和生活中，要善于分析形势，灵活应对各种挑战，同时坚定理想信念，为国家的安全和发展贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片4：闪闪的红星 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <a href="https://imgse.com/i/pVTKyz6"><img src="https://s21.ax1x.com/2025/10/01/pVTKyz6.md.jpg" alt="pVTKyz6.md.jpg" border="0"></a>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">少年成长</span>
+                            <h3 class="text-xl font-bold text-dark">闪闪的红星</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">少年潘冬子在革命烽火中成长为红军战士，传承革命精神。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="闪闪的红星" 
+                                data-details="《闪闪的红星》是1974年由八一电影制片厂摄制的红色经典电影，讲述了少年潘冬子在父亲参加红军、母亲牺牲后，在革命前辈的指引下，从一个懵懂少年逐渐成长为一名勇敢的红军战士的故事。影片通过潘冬子的成长历程，展现了革命后代对革命事业的忠诚和对敌人的仇恨，以及他们为实现革命理想而奋斗的精神。"
+                                data-content="潘冬子胸前的红星象征着革命理想和信念。这种理想信念对当代青年有重要启示：要树立远大理想，坚定爱国信念。在和平年代，青年学生应珍惜来之不易的幸福生活，继承和发扬革命先辈的精神，努力学习科学文化知识，提高自身素质，为实现中华民族伟大复兴的中国梦贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片5：小兵张嘎 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <a href="https://imgse.com/i/pVTKcQK"><img src="https://s21.ax1x.com/2025/10/01/pVTKcQK.md.jpg" alt="pVTKcQK.md.jpg" border="0"></a>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">少年英雄</span>
+                            <h3 class="text-xl font-bold text-dark">小兵张嘎</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">少年张嘎投身抗日斗争，成为小侦察员，展现少年英雄风采。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="小兵张嘎" 
+                                data-details="《小兵张嘎》是根据徐光耀的同名小说改编的电影，讲述了抗日战争时期，冀中平原的少年张嘎目睹奶奶为掩护八路军被日寇杀害，从此立志参加八路军抗日。他机智勇敢，多次为八路军提供重要情报，最终成长为一名合格的小侦察员的故事。影片展现了少年儿童在抗日战争中的作用和贡献。"
+                                data-content="小兵张嘎的故事告诉我们，爱国不分年龄，每个人都可以为国家和民族的事业贡献力量。当代青年应学习嘎子的机智勇敢和爱国精神，在学习和生活中勇于担当，敢于面对困难和挑战。同时，要铭记历史，珍惜来之不易的和平，用实际行动传承和弘扬爱国主义精神。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类2：强军之路·砥砺前行 -->
+        <section id="category2" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-dark mb-2">强军之路·砥砺前行</h2>
+                <div class="section-divider w-40 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">展现中国军队在抗战中的英勇斗争，彰显强军兴军的历史必然</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 影片6：抵抗！抵抗！ -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <a href="https://imgse.com/i/pVTML1x"><img src="https://s21.ax1x.com/2025/10/01/pVTML1x.md.jpg" alt="pVTML1x.md.jpg" border="0"></a>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-secondary text-white text-xs px-2 py-1 rounded mr-2">奋起反抗</span>
+                            <h3 class="text-xl font-bold text-dark">抵抗！抵抗！</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">展现了中国军民面对日寇侵略，奋起抵抗的英雄气概。</p>
+                        <button class="open-modal w-full bg-secondary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="抵抗！抵抗！" 
+                                data-details="《抵抗！抵抗！》讲述了九一八事变后，中国军民面对日本侵略者的野蛮进攻，不甘屈辱，奋起抵抗的故事。影片展现了中国军队和民众在国家危难之际，团结一致，奋勇杀敌的英雄气概，反映了中华民族不屈不挠的抗争精神。"
+                                data-content="《抵抗！抵抗！》中中国军民面对强敌敢于亮剑的精神，对当代青年有重要启示：要培养爱国主义精神和民族气节。在新时代，青年应关注国防和军队建设，支持强军事业，树立居安思危的意识，努力学习，增强本领，为实现强军目标和中国梦贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片7：铁血江桥 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <a href="https://imgse.com/i/pVTMOc6"><img src="https://s21.ax1x.com/2025/10/01/pVTMOc6.md.jpg" alt="pVTMOc6.md.jpg" border="0"></a>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-secondary text-white text-xs px-2 py-1 rounded mr-2">英勇作战</span>
+                            <h3 class="text-xl font-bold text-dark">铁血江桥</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">再现了江桥抗战的历史，展现了中国军队的英勇无畏。</p>
+                        <button class="open-modal w-full bg-secondary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="铁血江桥" 
+                                data-details="《铁血江桥》以1931年的江桥抗战为背景，讲述了马占山将军率领东北军和民众，在嫩江大桥抗击日本侵略者的故事。影片真实再现了江桥抗战的惨烈场面，展现了中国军队不畏强敌、奋勇杀敌的英雄气概，以及中华民族宁死不屈的民族精神。"
+                                data-content="江桥抗战中中国军队以弱抗强、浴血奋战的精神，启示当代青年：要坚定理想信念，勇于担当。在新时代，青年应学习革命先烈的爱国精神，珍惜来之不易的和平环境，努力学习科学文化知识，提高自身能力，为国家的繁荣富强和国防现代化建设贡献力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片8：冲破黎明前的黑暗 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <a href="https://imgse.com/i/pVTMXjK"><img src="https://s21.ax1x.com/2025/10/01/pVTMXjK.md.jpg" alt="pVTMXjK.md.jpg" border="0"></a>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-secondary text-white text-xs px-2 py-1 rounded mr-2">坚持斗争</span>
+                            <h3 class="text-xl font-bold text-dark">冲破黎明前的黑暗</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了抗日战争时期，冀中军民坚持敌后斗争的故事。</p>
+                        <button class="open-modal w-full bg-secondary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="冲破黎明前的黑暗" 
+                                data-details="《冲破黎明前的黑暗》讲述了抗日战争时期，冀中抗日根据地军民在极端困难的条件下，坚持敌后游击战争，与日本侵略者进行艰苦卓绝的斗争的故事。影片展现了中国军民在黑暗中寻找光明、在困难中坚持斗争的坚定信念和顽强意志。"
+                                data-content="影片中军民在艰难环境中坚持斗争、等待胜利的精神，启示当代青年：要坚定信念，勇于克服困难。在新时代，青年可能会面临各种挑战和困难，要学习革命先辈的顽强意志，保持乐观向上的精神，在学习和工作中不断进取，为实现中华民族伟大复兴的中国梦贡献力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片9：铁血群英 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd4f6dc5157e1a884dba80.jpg" alt="铁血群英电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-secondary text-white text-xs px-2 py-1 rounded mr-2">英雄群像</span>
+                            <h3 class="text-xl font-bold text-dark">铁血群英</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">展现了抗日战争时期，一群英雄儿女为民族解放而斗争的故事。</p>
+                        <button class="open-modal w-full bg-secondary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="铁血群英" 
+                                data-details="《铁血群英》讲述了抗日战争时期，来自不同背景的英雄儿女，为了民族解放事业走到一起，组成抗日武装，与日本侵略者进行英勇斗争的故事。影片通过展现不同人物的成长和牺牲，塑造了一批可歌可泣的英雄群像，反映了中华民族在危难时刻的团结和勇气。"
+                                data-content="《铁血群英》中不同背景的人们为了共同的理想而奋斗的精神，启示当代青年：要增强民族凝聚力和向心力。在新时代，青年应珍惜民族团结，树立集体主义精神，在学习和工作中团结协作，共同为国家的发展和民族的复兴贡献力量。同时，要学习英雄们的奉献精神，勇于担当社会责任。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片10：保卫人祖山 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd4fcfc5157e1a884dba97.jpg" alt="保卫人祖山电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-secondary text-white text-xs px-2 py-1 rounded mr-2">阵地守卫</span>
+                            <h3 class="text-xl font-bold text-dark">保卫人祖山</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了八路军和当地民众为保卫人祖山而进行的英勇战斗。</p>
+                        <button class="open-modal w-full bg-secondary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="保卫人祖山" 
+                                data-details="《保卫人祖山》以抗日战争时期的人祖山保卫战为背景，讲述了八路军某部和当地民众为了保卫人祖山地区的战略要地，与日本侵略者展开殊死搏斗的故事。影片展现了中国军民为了保卫家园、抗击侵略而不怕牺牲、英勇战斗的精神。"
+                                data-content="保卫人祖山的战斗展现了中国军民为保卫家园而战的坚定决心。这种精神对当代青年有重要启示：要热爱祖国的山河大地，增强国家意识和领土观念。在新时代，青年应树立总体国家安全观，关注国家领土主权完整，维护国家利益，为国家的安全和发展贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类3：伟大精神·峥嵘岁月 -->
+        <section id="category3" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-dark mb-2">伟大精神·峥嵘岁月</h2>
+                <div class="section-divider w-40 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">展现抗战时期的伟大精神，再现那段波澜壮阔的峥嵘岁月</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 影片11：永不消逝的电波 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd5389c5157e1a884dc28b.jpg" alt="永不消逝的电波电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-accent text-dark text-xs px-2 py-1 rounded mr-2">隐蔽战线</span>
+                            <h3 class="text-xl font-bold text-dark">永不消逝的电波</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了地下工作者李侠在上海从事秘密电台工作的故事。</p>
+                        <button class="open-modal w-full bg-accent text-dark px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="永不消逝的电波" 
+                                data-details="《永不消逝的电波》是根据真实人物事迹改编的电影，讲述了抗日战争和解放战争时期，地下工作者李侠（原型为李白）在上海从事秘密电台工作，为党传递重要情报的故事。在极其危险的环境中，李侠机智勇敢地与敌人周旋，最终为革命事业牺牲。影片展现了隐蔽战线工作者的忠诚和牺牲精神。"
+                                data-content="李侠等隐蔽战线工作者为了革命事业不惜牺牲生命的精神，启示当代青年：要坚定理想信念，忠诚于国家和人民。在新时代，青年应学习他们的奉献精神和责任担当，在各自的岗位上兢兢业业，为国家的发展和民族的复兴贡献自己的力量。同时，要增强国家安全意识，维护国家利益。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片12：野火春风斗古城 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd53b9c5157e1a884dc2e1.jpg" alt="野火春风斗古城电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-accent text-dark text-xs px-2 py-1 rounded mr-2">敌后斗争</span>
+                            <h3 class="text-xl font-bold text-dark">野火春风斗古城</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">展现了抗日战争时期，古城军民与日寇进行的艰苦斗争。</p>
+                        <button class="open-modal w-full bg-accent text-dark px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="野火春风斗古城" 
+                                data-details="《野火春风斗古城》根据李英儒的同名小说改编，讲述了抗日战争时期，杨晓冬、金环、银环等共产党员在古城（原型为保定）开展敌后斗争，与日本侵略者和汉奸进行殊死搏斗的故事。影片展现了敌后抗日军民的机智勇敢和牺牲精神，以及他们对革命事业的坚定信念。"
+                                data-content="《野火春风斗古城》中革命志士在敌后与敌人斗智斗勇的精神，启示当代青年：要培养勇敢无畏的品质和智慧。在新时代，青年应学习他们的斗争精神和智慧，面对各种困难和挑战，要勇于担当，善于思考，在学习和工作中不断提高自己的能力，为国家的发展贡献力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片13：鸡毛信 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd53c3c5157e1a884dc2e5.jpg" alt="鸡毛信电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-accent text-dark text-xs px-2 py-1 rounded mr-2">少年担当</span>
+                            <h3 class="text-xl font-bold text-dark">鸡毛信</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">少年海娃冒着生命危险为八路军送鸡毛信，展现了少年英雄的机智勇敢。</p>
+                        <button class="open-modal w-full bg-accent text-dark px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="鸡毛信" 
+                                data-details="《鸡毛信》是1954年由上海电影制片厂摄制的儿童战争电影，讲述了抗日战争时期，龙门村的少年海娃担任儿童团长，他接受了给八路军送鸡毛信的任务。在送信途中，海娃遇到了日本侵略者，他机智勇敢地与敌人周旋，克服重重困难，最终成功将鸡毛信送到了八路军手中的故事。"
+                                data-content="海娃的故事告诉我们，爱国不分年龄大小，每个人都可以为国家和民族的事业贡献自己的力量。当代青年应学习海娃的机智勇敢和责任担当，在学习和生活中勇于面对困难，敢于承担责任，努力学习科学文化知识，提高自身素质，为实现中华民族伟大复兴的中国梦贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片14：三原·一九三七 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd53afc5157e1a884dc2d4.jpg" alt="三原·一九三七电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-accent text-dark text-xs px-2 py-1 rounded mr-2">历史记忆</span>
+                            <h3 class="text-xl font-bold text-dark">三原·一九三七</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">再现了1937年三原地区军民奋起抗日的历史场景。</p>
+                        <button class="open-modal w-full bg-accent text-dark px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="三原·一九三七" 
+                                data-details="《三原·一九三七》以1937年抗日战争爆发后，陕西三原地区的军民支援前线、奋起抗日的历史为背景，讲述了当地民众在共产党的领导下，组织抗日武装，支援八路军抗日的故事。影片展现了三原地区军民的爱国热情和民族精神，再现了那段波澜壮阔的历史。"
+                                data-content="《三原·一九三七》中三原军民支援抗战的事迹，启示当代青年：要铭记历史，传承爱国主义精神。在新时代，青年应珍惜来之不易的和平生活，学习先辈们的爱国情怀和奉献精神，努力学习，增强本领，为国家的繁荣富强和民族的复兴贡献自己的力量。同时，要增强历史意识，传承和弘扬中华民族的优秀传统文化。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片15：湖西秘密交通线 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd53afc5157e1a884dc2d6.jpg" alt="湖西秘密交通线电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-accent text-dark text-xs px-2 py-1 rounded mr-2">秘密通道</span>
+                            <h3 class="text-xl font-bold text-dark">湖西秘密交通线</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了湖西地区军民建立秘密交通线，支援抗战的故事。</p>
+                        <button class="open-modal w-full bg-accent text-dark px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="湖西秘密交通线" 
+                                data-details="《湖西秘密交通线》讲述了抗日战争时期，湖西地区军民在共产党的领导下，建立秘密交通线，为抗日根据地运送物资、传递情报、护送干部的故事。在极其危险的环境中，交通线的同志们机智勇敢地与敌人周旋，为抗日战争的胜利做出了重要贡献。"
+                                data-content="湖西秘密交通线的同志们冒着生命危险支援抗战的精神，启示当代青年：要培养奉献精神和责任担当。在新时代，青年应学习他们的爱国情怀和牺牲精神，在各自的岗位上兢兢业业，为国家的发展和民族的复兴贡献自己的力量。同时，要增强团队协作意识，认识到团结就是力量，只有团结一心才能克服困难。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类4：浴血奋战·百折不挠 -->
+        <section id="category4" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-dark mb-2">浴血奋战·百折不挠</h2>
+                <div class="section-divider w-40 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">展现中国军民在抗战中的浴血奋战，彰显百折不挠的民族气节</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 影片16：狼牙山五壮士 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd5425c5157e1a884dc30d.jpg" alt="狼牙山五壮士电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-dark text-white text-xs px-2 py-1 rounded mr-2">英雄壮举</span>
+                            <h3 class="text-xl font-bold text-dark">狼牙山五壮士</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了五位八路军战士为掩护大部队和群众转移，与敌人殊死搏斗的故事。</p>
+                        <button class="open-modal w-full bg-dark text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="狼牙山五壮士" 
+                                data-details="《狼牙山五壮士》根据真实历史事件改编，讲述了1941年抗日战争时期，八路军五位战士马宝玉、葛振林、宋学义、胡德林、胡福才为掩护大部队和群众转移，将日本侵略者引上狼牙山棋盘陀峰顶，在打完最后一颗子弹后毅然跳崖的英雄事迹。影片展现了八路军战士的英雄气概和民族气节。"
+                                data-content="狼牙山五壮士为了民族解放事业不惜牺牲生命的壮举，启示当代青年：要培养爱国主义精神和民族气节。在新时代，青年应学习他们的奉献精神和责任担当，珍惜来之不易的和平生活，努力学习科学文化知识，提高自身素质，为实现中华民族伟大复兴的中国梦贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片17：以血还血 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd5427c5157e1a884dc30e.jpg" alt="以血还血电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-dark text-white text-xs px-2 py-1 rounded mr-2">复仇雪恨</span>
+                            <h3 class="text-xl font-bold text-dark">以血还血</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">展现了中国军民面对日寇的暴行，奋起反抗、以血还血的决心。</p>
+                        <button class="open-modal w-full bg-dark text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="以血还血" 
+                                data-details="《以血还血》讲述了抗日战争时期，中国军民面对日本侵略者的残酷暴行，不甘屈辱，奋起反抗的故事。影片通过展现日寇的野蛮行径和中国军民的英勇反抗，反映了中华民族不畏强暴、以血还血的民族气节和复仇决心。"
+                                data-content="《以血还血》中中国军民面对侵略者的暴行奋起反抗的精神，启示当代青年：要铭记历史，不忘国耻，增强民族自豪感和自信心。在新时代，青年应学习先辈们的爱国精神和斗争精神，努力学习，增强本领，为国家的繁荣富强和民族的复兴贡献自己的力量。同时，要珍惜和平，反对战争，为维护世界和平做出贡献。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片18：三进山城 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd5428c5157e1a884dc310.jpg" alt="三进山城电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-dark text-white text-xs px-2 py-1 rounded mr-2">智勇双全</span>
+                            <h3 class="text-xl font-bold text-dark">三进山城</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了八路军侦察员三次进入被日寇占领的山城，获取情报的故事。</p>
+                        <button class="open-modal w-full bg-dark text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="三进山城" 
+                                data-details="《三进山城》讲述了抗日战争时期，八路军某部为了获取日军的军事机密，派遣侦察员刘宏志三次进入被日寇占领的山城，与敌人展开智勇较量的故事。在极其危险的环境中，刘宏志依靠群众的支持，克服重重困难，最终成功获取了重要情报，为我军的作战行动提供了有力支持。"
+                                data-content="《三进山城》中侦察员的机智勇敢和不怕牺牲的精神，启示当代青年：要培养勇敢无畏的品质和智慧。在新时代，青年应学习他们的斗争精神和智慧，面对各种困难和挑战，要勇于担当，善于思考，在学习和工作中不断提高自己的能力，为国家的发展贡献力量。同时，要认识到群众的力量是无穷的，要密切联系群众，依靠群众。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片19：烽火少年 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd542ac5157e1a884dc311.jpg" alt="烽火少年电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-dark text-white text-xs px-2 py-1 rounded mr-2">少年成长</span>
+                            <h3 class="text-xl font-bold text-dark">烽火少年</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了少年在烽火中成长为抗日小英雄的故事。</p>
+                        <button class="open-modal w-full bg-dark text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="烽火少年" 
+                                data-details="《烽火少年》讲述了抗日战争时期，失去亲人的少年小松在八路军的影响下，从一个不懂事的孩子成长为一名勇敢的抗日小英雄的故事。小松在烽火中经历了种种考验，逐渐懂得了革命道理，最终加入了八路军，为抗日战争的胜利贡献了自己的力量。"
+                                data-content="《烽火少年》中小松在烽火中成长的故事，启示当代青年：要树立正确的世界观、人生观和价值观，在实践中锻炼成长。在新时代，青年应珍惜来之不易的和平生活，学习革命先辈的爱国精神和奋斗精神，努力学习科学文化知识，提高自身素质，在实践中增长才干，为实现中华民族伟大复兴的中国梦贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片20：吕梁英雄 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd542ec5157e1a884dc312.jpg" alt="吕梁英雄电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-dark text-white text-xs px-2 py-1 rounded mr-2">群众斗争</span>
+                            <h3 class="text-xl font-bold text-dark">吕梁英雄</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">展现了吕梁地区军民在抗日战争中英勇斗争的英雄事迹。</p>
+                        <button class="open-modal w-full bg-dark text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="吕梁英雄" 
+                                data-details="《吕梁英雄》根据马烽、西戎的同名小说改编，讲述了抗日战争时期，吕梁地区的军民在共产党的领导下，组织抗日武装，开展游击战争，与日本侵略者和汉奸进行艰苦卓绝的斗争的故事。影片展现了吕梁人民的英雄气概和民族精神，反映了人民战争的伟大力量。"
+                                data-content="《吕梁英雄》中吕梁军民团结一心、英勇斗争的精神，启示当代青年：要增强民族凝聚力和向心力，团结奋斗。在新时代，青年应学习他们的爱国精神和团结精神，珍惜民族团结，在学习和工作中团结协作，共同为国家的发展和民族的复兴贡献力量。同时，要继承和发扬革命先辈的奋斗精神，勇于面对困难和挑战。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类5：钢铁意志·家国情怀 -->
+        <section id="category5" class="mb-16 scroll-mt-20">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-dark mb-2">钢铁意志·家国情怀</h2>
+                <div class="section-divider w-40 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">展现中华儿女的钢铁意志和深厚家国情怀，传承爱国精神</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 影片21：新儿女英雄传 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd54b3c5157e1a884dc340.jpg" alt="新儿女英雄传电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">英雄群像</span>
+                            <h3 class="text-xl font-bold text-dark">新儿女英雄传</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了抗日战争时期，冀中地区军民英勇抗击日寇的故事。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="新儿女英雄传" 
+                                data-details="《新儿女英雄传》根据袁静、孔厥的同名小说改编，讲述了抗日战争时期，冀中地区的农民牛大水、杨小梅等在共产党的领导下，参加抗日武装，与日本侵略者和汉奸进行英勇斗争的故事。影片通过展现不同人物的成长和斗争经历，塑造了一批新儿女英雄的群像。"
+                                data-content="《新儿女英雄传》中英雄们为了国家和民族的利益英勇斗争的精神，启示当代青年：要培养爱国主义精神和责任担当。在新时代，青年应学习他们的爱国情怀和奋斗精神，努力学习科学文化知识，提高自身素质，为实现中华民族伟大复兴的中国梦贡献自己的力量。同时，要树立正确的价值观，勇于担当社会责任。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片22：扑不灭的火焰 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd54cec5157e1a884dc34a.jpg" alt="扑不灭的火焰电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">不屈精神</span>
+                            <h3 class="text-xl font-bold text-dark">扑不灭的火焰</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">展现了抗日军民不屈不挠的斗争精神，如同扑不灭的火焰。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="扑不灭的火焰" 
+                                data-details="《扑不灭的火焰》讲述了抗日战争时期，晋察冀边区的军民在极端困难的条件下，与日本侵略者进行不屈不挠的斗争的故事。尽管敌人疯狂扫荡，妄图扑灭抗日的火焰，但抗日军民始终坚持斗争，使抗日的火焰越烧越旺。影片展现了中华民族不屈不挠的民族精神。"
+                                data-content="《扑不灭的火焰》中抗日军民不屈不挠的斗争精神，启示当代青年：要培养坚韧不拔的意志和顽强拼搏的精神。在新时代，青年可能会面临各种困难和挑战，要学习革命先辈的顽强意志，保持乐观向上的精神，在学习和工作中不断进取，为实现中华民族伟大复兴的中国梦贡献力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片23：烽火长城线 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd54eac5157e1a884dc351.jpg" alt="烽火长城线电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">长城抗战</span>
+                            <h3 class="text-xl font-bold text-dark">烽火长城线</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了中国军民在长城沿线抗击日寇的英勇事迹。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="烽火长城线" 
+                                data-details="《烽火长城线》以长城抗战为背景，讲述了中国军民在长城沿线为保卫国土、抗击日本侵略者而进行英勇战斗的故事。影片展现了中国军民在长城沿线与敌人浴血奋战的壮烈场面，反映了中华民族为保卫祖国领土完整而不怕牺牲的精神。"
+                                data-content="《烽火长城线》中军民为保卫长城、保卫国土而战的精神，启示当代青年：要增强国家意识和领土观念，维护国家主权和领土完整。在新时代，青年应学习革命先辈的爱国精神，珍惜国家的统一和领土完整，努力学习，增强本领，为国家的安全和发展贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片24：战友 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd54fdc5157e1a884dc356.jpg" alt="战友电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">战友情深</span>
+                            <h3 class="text-xl font-bold text-dark">战友</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">展现了抗日战争时期，战友之间生死与共的深厚情谊。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="战友" 
+                                data-details="《战友》讲述了抗日战争时期，八路军战士之间在战斗中结下的深厚情谊。在艰苦的战争环境中，战友们相互支持、相互帮助，为了共同的理想和目标而奋斗，甚至不惜牺牲自己的生命。影片展现了革命战友之间生死与共的深厚情谊和革命精神。"
+                                data-content="《战友》中战友之间的深厚情谊和团结协作精神，启示当代青年：要培养团队精神和合作意识。在新时代，青年应学习革命先辈的团结精神，在学习和工作中团结协作，相互支持，共同进步。同时，要珍惜友谊，学会关爱他人，培养良好的人际关系，为社会的和谐发展贡献自己的力量。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 影片25：热土悲歌 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/68dd5517c5157e1a884dc362.jpg" alt="热土悲歌电影场景" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded mr-2">家国情怀</span>
+                            <h3 class="text-xl font-bold text-dark">热土悲歌</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4 line-clamp-3">讲述了中华儿女为保卫家园、抗击侵略而谱写的悲壮赞歌。</p>
+                        <button class="open-modal w-full bg-primary text-white px-4 py-2 rounded hover:bg-opacity-90 transition flex justify-center items-center" 
+                                data-title="热土悲歌" 
+                                data-details="《热土悲歌》讲述了抗日战争时期，中华儿女为了保卫自己的家园和热土，与日本侵略者进行英勇斗争的故事。影片通过展现普通民众在战争中的遭遇和反抗，谱写了一曲曲悲壮的爱国赞歌，反映了中华民族深厚的家国情怀和不屈不挠的民族精神。"
+                                data-content="《热土悲歌》中中华儿女为保卫家园而战的精神，启示当代青年：要热爱祖国的土地和人民，增强家国情怀。在新时代，青年应学习革命先辈的爱国精神，珍惜来之不易的和平生活，努力学习科学文化知识，提高自身素质，为实现中华民族伟大复兴的中国梦贡献自己的力量。同时，要传承和弘扬中华民族的优秀传统文化，增强民族自豪感和自信心。">
+                            查看详情与感悟 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold mb-2">以青春之名，书写清澈挚爱；以心中红星，献礼盛世中华</h3>
+                <p class="text-gray-400">以实际行动支持国防教育，展现新时代青年的责任与担当</p>
+            </div>
+            <div class="section-divider w-60 mx-auto mb-6"></div>
+            <div class="flex flex-col md:flex-row justify-center items-center">
+                <div class="mb-4 md:mb-0 md:mr-6">
+                    <i class="fa fa-calendar text-accent mr-2"></i>
+                    <span>1945-2025</span>
+                </div>
+                <div>
+                    <i class="fa fa-flag text-accent mr-2"></i>
+                    <span>传承红色基因·弘扬爱国精神</span>
+                </div>
+            </div>
+            <div class="text-center mt-8 text-gray-500 text-sm">
+                <p>© 2025 国防军事影片专题 | 大好河山，寸土不让；清澈的爱，只为中国</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 影片详情模态框 -->
+    <div id="filmModal" class="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-3xl w-full mx-4 transform transition-all duration-300 modal-enter">
+            <div class="relative">
+                <button id="closeModal" class="absolute top-4 right-4 text-gray-500 hover:text-primary text-2xl z-10">
+                    <i class="fa fa-times"></i>
+                </button>
+                <div class="h-64 md:h-80 bg-gray-200">
+                    <img id="modalImage" src="https://picsum.photos/id/1059/1200/600" alt="影片相关图片" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="p-6 modal-content">
+                <h3 id="modalTitle" class="text-2xl font-bold text-dark mb-4"></h3>
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-secondary mb-2">影片简介</h4>
+                    <p id="modalDetails" class="text-gray-600"></p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-secondary mb-2">青年感悟与行动启示</h4>
+                    <p id="modalContent" class="text-gray-600"></p>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-gray-50 flex justify-end">
+                <button id="closeModalBtn" class="bg-primary text-white px-6 py-2 rounded hover:bg-opacity-90 transition">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // 模态框功能
+        const modal = document.getElementById('filmModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDetails = document.getElementById('modalDetails');
+        const modalContent = document.getElementById('modalContent');
+        const modalImage = document.getElementById('modalImage');
+        const closeModal = document.getElementById('closeModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const openModalButtons = document.querySelectorAll('.open-modal');
+
+        // 打开模态框
+        openModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const title = this.getAttribute('data-title');
+                const details = this.getAttribute('data-details');
+                const content = this.getAttribute('data-content');
+                const image = this.closest('.card-hover').querySelector('img').src;
+                
+                modalTitle.textContent = title;
+                modalDetails.textContent = details;
+                modalContent.textContent = content;
+                modalImage.src = image;
+                modalImage.alt = `${title}电影场景`;
+                
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                
+                // 触发动画
+                setTimeout(() => {
+                    modal.querySelector('.modal-enter').classList.add('modal-enter-active');
+                }, 10);
+            });
+        });
+
+        // 关闭模态框
+        function closeModalFunc() {
+            const modalContent = modal.querySelector('.modal-enter-active');
+            if (modalContent) {
+                modalContent.classList.remove('modal-enter-active');
+            }
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        closeModal.addEventListener('click', closeModalFunc);
+        closeModalBtn.addEventListener('click', closeModalFunc);
+
+        // 点击模态框外部关闭
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModalFunc();
+            }
+        });
+
+        // 滚动时导航栏效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-3');
+            } else {
+                nav.classList.add('py-3');
+                nav.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
